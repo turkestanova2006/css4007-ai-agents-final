@@ -1,0 +1,19 @@
+{
+    "destination": "Almaty",
+    "days": 2,
+    "interests": [
+        "Nature"
+    ],
+    "budget_kzt": 15000,
+    "attractions": [
+        "Medeu",
+        "Shymbulak",
+        "Botanical Garden",
+        "First President Park",
+        "Terrenkur",
+        "Sairan Lake"
+    ],
+    "total_activity_cost_kzt": 13000,
+    "remaining_activity_budget_kzt": 2000,
+    "within_budget": true
+}

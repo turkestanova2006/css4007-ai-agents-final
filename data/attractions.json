@@ -1,0 +1,182 @@
+[
+    {
+        "name": "Medeu",
+        "category": "Nature",
+        "estimated_cost_kzt": 3000,
+        "latitude": 43.1571,
+        "longitude": 77.0588,
+        "id": 1,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Shymbulak",
+        "category": "Nature",
+        "estimated_cost_kzt": 8000,
+        "latitude": 43.128,
+        "longitude": 77.08,
+        "id": 2,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Kok Tobe",
+        "category": "Nature",
+        "estimated_cost_kzt": 5000,
+        "latitude": 43.2333,
+        "longitude": 76.9767,
+        "id": 3,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Panfilov Park",
+        "category": "History",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.258,
+        "longitude": 76.953,
+        "id": 4,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Central Museum",
+        "category": "Museum",
+        "estimated_cost_kzt": 2500,
+        "latitude": 43.2358,
+        "longitude": 76.9449,
+        "id": 5,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Botanical Garden",
+        "category": "Nature",
+        "estimated_cost_kzt": 2000,
+        "latitude": 43.222,
+        "longitude": 76.918,
+        "id": 6,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Arbat",
+        "category": "Shopping",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.261,
+        "longitude": 76.939,
+        "id": 7,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Ascension Cathedral",
+        "category": "History",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.2581,
+        "longitude": 76.9531,
+        "id": 8,
+        "destination": "Almaty"
+    },
+    {
+        "name": "First President Park",
+        "category": "Nature",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.1935,
+        "longitude": 76.8885,
+        "id": 9,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Central Park",
+        "category": "Entertainment",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.2618,
+        "longitude": 76.9726,
+        "id": 10,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Almaty Zoo",
+        "category": "Entertainment",
+        "estimated_cost_kzt": 1500,
+        "latitude": 43.2635,
+        "longitude": 76.982,
+        "id": 11,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Green Bazaar",
+        "category": "Shopping",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.2638,
+        "longitude": 76.9564,
+        "id": 12,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Republic Square",
+        "category": "History",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.2383,
+        "longitude": 76.9457,
+        "id": 13,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Almaty Museum",
+        "category": "Museum",
+        "estimated_cost_kzt": 1000,
+        "latitude": 43.2475,
+        "longitude": 76.9364,
+        "id": 14,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Kasteev Museum",
+        "category": "Museum",
+        "estimated_cost_kzt": 2000,
+        "latitude": 43.2355,
+        "longitude": 76.9175,
+        "id": 15,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Abay Opera House",
+        "category": "Culture",
+        "estimated_cost_kzt": 5000,
+        "latitude": 43.2505,
+        "longitude": 76.946,
+        "id": 16,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Almaty Arena",
+        "category": "Entertainment",
+        "estimated_cost_kzt": 3000,
+        "latitude": 43.265,
+        "longitude": 76.819,
+        "id": 17,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Esentai Mall",
+        "category": "Shopping",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.219,
+        "longitude": 76.9285,
+        "id": 18,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Terrenkur",
+        "category": "Nature",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.227,
+        "longitude": 76.966,
+        "id": 19,
+        "destination": "Almaty"
+    },
+    {
+        "name": "Sairan Lake",
+        "category": "Nature",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.241,
+        "longitude": 76.867,
+        "id": 20,
+        "destination": "Almaty"
+    }
+]
