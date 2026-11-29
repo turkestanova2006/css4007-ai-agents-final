@@ -1,0 +1,58 @@
+[
+    {
+        "name": "Medeu",
+        "category": "Nature",
+        "estimated_cost_kzt": 3000,
+        "latitude": 43.1571,
+        "longitude": 77.0588
+    },
+    {
+        "name": "Shymbulak",
+        "category": "Nature",
+        "estimated_cost_kzt": 8000,
+        "latitude": 43.128,
+        "longitude": 77.08
+    },
+    {
+        "name": "Kok Tobe",
+        "category": "Nature",
+        "estimated_cost_kzt": 5000,
+        "latitude": 43.2333,
+        "longitude": 76.9767
+    },
+    {
+        "name": "Panfilov Park",
+        "category": "History",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.258,
+        "longitude": 76.953
+    },
+    {
+        "name": "Central Museum",
+        "category": "Museum",
+        "estimated_cost_kzt": 2500,
+        "latitude": 43.2358,
+        "longitude": 76.9449
+    },
+    {
+        "name": "Botanical Garden",
+        "category": "Nature",
+        "estimated_cost_kzt": 2000,
+        "latitude": 43.222,
+        "longitude": 76.918
+    },
+    {
+        "name": "Arbat",
+        "category": "Shopping",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.261,
+        "longitude": 76.939
+    },
+    {
+        "name": "Ascension Cathedral",
+        "category": "History",
+        "estimated_cost_kzt": 0,
+        "latitude": 43.2581,
+        "longitude": 76.9531
+    }
+]
