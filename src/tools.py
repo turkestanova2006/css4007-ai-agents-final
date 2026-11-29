@@ -277,3 +277,72 @@ def find_attractions(destination, interests):
             or p["category"].lower() in categories
         )
     ]
+
+
+# WEEK 14 REPLANNING
+from itertools import combinations, permutations
+
+def replan_budget(destination, interests, budget, count=3):
+
+    if type(budget) not in (int, float):
+        raise ValueError("Invalid budget")
+
+    if not math.isfinite(budget) or budget < 0:
+        raise ValueError("Invalid budget")
+
+    if type(count) is not int or not 2 <= count <= 4:
+        raise ValueError("Select 2-4 attractions")
+
+    places = find_attractions(destination, interests)
+
+    if len(places) < count:
+        return {
+            "status": "no_solution",
+            "reason": "Not enough attractions"
+        }
+
+    matrix = calculate_distances(places)
+
+    best = None
+
+    for group in combinations(range(len(places)), count):
+
+        cost = sum(
+            places[i]["estimated_cost_kzt"]
+            for i in group
+        )
+
+        if cost > budget:
+            continue
+
+        for order in permutations(group[1:]):
+
+            route = (group[0],) + order + (group[0],)
+
+            distance = sum(
+                matrix[a][b]
+                for a, b in zip(route, route[1:])
+            )
+
+            if best is None or distance < best["distance_km"]:
+
+                best = {
+                    "status": "success",
+                    "optimized_route": [
+                        places[i]["name"] for i in route
+                    ],
+                    "distance_km": round(distance, 3),
+                    "activity_cost_kzt": cost,
+                    "budget_kzt": budget,
+                    "remaining_kzt": budget - cost,
+                    "within_budget": True
+                }
+
+    if best is None:
+        return {
+            "status": "no_solution",
+            "reason": "No route fits the budget"
+        }
+
+    return best
+

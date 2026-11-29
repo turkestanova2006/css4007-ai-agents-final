@@ -1,0 +1,160 @@
+{
+    "week": 14,
+    "model": "gpt-4o-mini",
+    "registered_tools": 5,
+    "test_status": "PASSED",
+    "test_output": "\u001b[1m============================= test session starts =============================\u001b[0m\nplatform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\\Anaconda\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\Туркестанова Аида\\css4007-ai-agents-final\nplugins: anyio-4.16.0, langsmith-0.14.17\n\u001b[1mcollecting ... \u001b[0mcollected 22 items\n\ntests/test_agent.py::test_optimized_route \u001b[32mPASSED\u001b[0m\u001b[33m                         [  4%]\u001b[0m\ntests/test_agent.py::test_total_cost \u001b[32mPASSED\u001b[0m\u001b[33m                              [  9%]\u001b[0m\ntests/test_agent.py::test_negative_cost \u001b[32mPASSED\u001b[0m\u001b[33m                           [ 13%]\u001b[0m\ntests/test_agent.py::test_budget_success \u001b[32mPASSED\u001b[0m\u001b[33m                          [ 18%]\u001b[0m\ntests/test_agent.py::test_budget_exceeded \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 22%]\u001b[0m\ntests/test_agent.py::test_invalid_attraction \u001b[32mPASSED\u001b[0m\u001b[33m                      [ 27%]\u001b[0m\ntests/test_agent.py::test_duplicate_attraction \u001b[32mPASSED\u001b[0m\u001b[33m                    [ 31%]\u001b[0m\ntests/test_agent.py::test_route_cost \u001b[32mPASSED\u001b[0m\u001b[33m                              [ 36%]\u001b[0m\ntests/test_tools.py::test_dataset \u001b[32mPASSED\u001b[0m\u001b[33m                                 [ 40%]\u001b[0m\ntests/test_tools.py::test_search \u001b[32mPASSED\u001b[0m\u001b[33m                                  [ 45%]\u001b[0m\ntests/test_tools.py::test_unknown_destination \u001b[32mPASSED\u001b[0m\u001b[33m                     [ 50%]\u001b[0m\ntests/test_tools.py::test_same_location \u001b[32mPASSED\u001b[0m\u001b[33m                           [ 54%]\u001b[0m\ntests/test_tools.py::test_distance_positive \u001b[32mPASSED\u001b[0m\u001b[33m                       [ 59%]\u001b[0m\ntests/test_tools.py::test_distance_matrix \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 63%]\u001b[0m\ntests/test_tools.py::test_matrix_diagonal \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 68%]\u001b[0m\ntests/test_tools.py::test_matrix_symmetry \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 72%]\u001b[0m\ntests/test_workflow.py::test_affordable_replanning \u001b[32mPASSED\u001b[0m\u001b[33m                [ 77%]\u001b[0m\ntests/test_workflow.py::test_low_budget \u001b[32mPASSED\u001b[0m\u001b[33m                           [ 81%]\u001b[0m\ntests/test_workflow.py::test_negative_budget \u001b[32mPASSED\u001b[0m\u001b[33m                      [ 86%]\u001b[0m\ntests/test_workflow.py::test_no_solution \u001b[32mPASSED\u001b[0m\u001b[33m                          [ 90%]\u001b[0m\ntests/test_workflow.py::test_memory_update \u001b[32mPASSED\u001b[0m\u001b[33m                        [ 95%]\u001b[0m\ntests/test_workflow.py::test_memory_reset \u001b[32mPASSED\u001b[0m\u001b[33m                         [100%]\u001b[0m\n\n\u001b[33m============================== warnings summary ===============================\u001b[0m\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\u001b[33m======================= \u001b[32m22 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 4.20s\u001b[0m\u001b[33m ========================\u001b[0m\n",
+    "replanning_result": {
+        "status": "success",
+        "optimized_route": [
+            "Kok Tobe",
+            "Botanical Garden",
+            "Terrenkur",
+            "Kok Tobe"
+        ],
+        "distance_km": 9.963,
+        "activity_cost_kzt": 7000,
+        "budget_kzt": 15000,
+        "remaining_kzt": 8000,
+        "within_budget": true
+    },
+    "updated_plan": {
+        "status": "success",
+        "optimized_route": [
+            "Botanical Garden",
+            "First President Park",
+            "Sairan Lake",
+            "Botanical Garden"
+        ],
+        "distance_km": 14.173,
+        "activity_cost_kzt": 2000,
+        "budget_kzt": 5000,
+        "remaining_kzt": 3000,
+        "within_budget": true
+    },
+    "memory_state": {
+        "destination": "Almaty",
+        "budget": 5000,
+        "interests": [
+            "Nature"
+        ],
+        "last_plan": {
+            "status": "success",
+            "optimized_route": [
+                "Botanical Garden",
+                "First President Park",
+                "Sairan Lake",
+                "Botanical Garden"
+            ],
+            "distance_km": 14.173,
+            "activity_cost_kzt": 2000,
+            "budget_kzt": 5000,
+            "remaining_kzt": 3000,
+            "within_budget": true
+        },
+        "status": "success"
+    },
+    "agent_execution_logs": [
+        {
+            "step": 1,
+            "tool": "find_attractions",
+            "result": [
+                {
+                    "name": "Medeu",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 3000,
+                    "latitude": 43.1571,
+                    "longitude": 77.0588,
+                    "id": 1,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "Shymbulak",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 8000,
+                    "latitude": 43.128,
+                    "longitude": 77.08,
+                    "id": 2,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "Kok Tobe",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 5000,
+                    "latitude": 43.2333,
+                    "longitude": 76.9767,
+                    "id": 3,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "Botanical Garden",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 2000,
+                    "latitude": 43.222,
+                    "longitude": 76.918,
+                    "id": 6,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "First President Park",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 0,
+                    "latitude": 43.1935,
+                    "longitude": 76.8885,
+                    "id": 9,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "Terrenkur",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 0,
+                    "latitude": 43.227,
+                    "longitude": 76.966,
+                    "id": 19,
+                    "destination": "Almaty"
+                },
+                {
+                    "name": "Sairan Lake",
+                    "category": "Nature",
+                    "estimated_cost_kzt": 0,
+                    "latitude": 43.241,
+                    "longitude": 76.867,
+                    "id": 20,
+                    "destination": "Almaty"
+                }
+            ]
+        },
+        {
+            "step": 1,
+            "tool": "plan_route",
+            "result": {
+                "optimized_route": [
+                    "Medeu",
+                    "Shymbulak",
+                    "Kok Tobe",
+                    "Medeu"
+                ],
+                "distance_km": 28.835,
+                "activity_cost_kzt": 16000
+            }
+        },
+        {
+            "step": 2,
+            "tool": "replan_budget",
+            "result": {
+                "status": "success",
+                "optimized_route": [
+                    "Kok Tobe",
+                    "Botanical Garden",
+                    "Terrenkur",
+                    "Kok Tobe"
+                ],
+                "distance_km": 9.963,
+                "activity_cost_kzt": 7000,
+                "budget_kzt": 15000,
+                "remaining_kzt": 8000,
+                "within_budget": true
+            }
+        }
+    ]
+}
