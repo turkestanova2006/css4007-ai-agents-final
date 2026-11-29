@@ -1,0 +1,32 @@
+{
+    "destination": "Almaty",
+    "number_of_attractions": 8,
+    "method": "Google OR-Tools",
+    "route_type": "round trip",
+    "original_route": [
+        "Medeu",
+        "Shymbulak",
+        "Kok Tobe",
+        "Panfilov Park",
+        "Central Museum",
+        "Botanical Garden",
+        "Arbat",
+        "Ascension Cathedral",
+        "Medeu"
+    ],
+    "optimized_route": [
+        "Medeu",
+        "Shymbulak",
+        "Botanical Garden",
+        "Central Museum",
+        "Arbat",
+        "Ascension Cathedral",
+        "Panfilov Park",
+        "Kok Tobe",
+        "Medeu"
+    ],
+    "original_distance_km": 46.6,
+    "optimized_distance_km": 41.286,
+    "saved_distance_km": 5.314,
+    "improvement_percent": 11.4
+}

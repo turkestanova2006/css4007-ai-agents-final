@@ -1,0 +1,37 @@
+{
+    "week": 13,
+    "test_status": "PASSED",
+    "test_output": "\u001b[1m============================= test session starts =============================\u001b[0m\nplatform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\\Anaconda\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\\u0422\u0443\u0440\u043a\u0435\u0441\u0442\u0430\u043d\u043e\u0432\u0430 \u0410\u0438\u0434\u0430\\css4007-ai-agents-final\nplugins: anyio-4.16.0, langsmith-0.14.17\n\u001b[1mcollecting ... \u001b[0mcollected 16 items\n\ntests/test_tools.py::test_dataset \u001b[32mPASSED\u001b[0m\u001b[33m                                 [  6%]\u001b[0m\ntests/test_tools.py::test_search \u001b[32mPASSED\u001b[0m\u001b[33m                                  [ 12%]\u001b[0m\ntests/test_tools.py::test_unknown_destination \u001b[32mPASSED\u001b[0m\u001b[33m                     [ 18%]\u001b[0m\ntests/test_tools.py::test_same_location \u001b[32mPASSED\u001b[0m\u001b[33m                           [ 25%]\u001b[0m\ntests/test_tools.py::test_distance_positive \u001b[32mPASSED\u001b[0m\u001b[33m                       [ 31%]\u001b[0m\ntests/test_tools.py::test_distance_matrix \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 37%]\u001b[0m\ntests/test_tools.py::test_matrix_diagonal \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 43%]\u001b[0m\ntests/test_tools.py::test_matrix_symmetry \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 50%]\u001b[0m\ntests/test_agent.py::test_optimized_route \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 56%]\u001b[0m\ntests/test_agent.py::test_total_cost \u001b[32mPASSED\u001b[0m\u001b[33m                              [ 62%]\u001b[0m\ntests/test_agent.py::test_negative_cost \u001b[32mPASSED\u001b[0m\u001b[33m                           [ 68%]\u001b[0m\ntests/test_agent.py::test_budget_success \u001b[32mPASSED\u001b[0m\u001b[33m                          [ 75%]\u001b[0m\ntests/test_agent.py::test_budget_exceeded \u001b[32mPASSED\u001b[0m\u001b[33m                         [ 81%]\u001b[0m\ntests/test_agent.py::test_invalid_attraction \u001b[32mPASSED\u001b[0m\u001b[33m                      [ 87%]\u001b[0m\ntests/test_agent.py::test_duplicate_attraction \u001b[32mPASSED\u001b[0m\u001b[33m                    [ 93%]\u001b[0m\ntests/test_agent.py::test_route_cost \u001b[32mPASSED\u001b[0m\u001b[33m                              [100%]\u001b[0m\n\n\u001b[33m============================== warnings summary ===============================\u001b[0m\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\u001b[33m======================= \u001b[32m16 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 4.21s\u001b[0m\u001b[33m ========================\u001b[0m\n",
+    "optimization": {
+        "destination": "Almaty",
+        "number_of_attractions": 8,
+        "method": "Google OR-Tools",
+        "route_type": "round trip",
+        "original_route": [
+            "Medeu",
+            "Shymbulak",
+            "Kok Tobe",
+            "Panfilov Park",
+            "Central Museum",
+            "Botanical Garden",
+            "Arbat",
+            "Ascension Cathedral",
+            "Medeu"
+        ],
+        "optimized_route": [
+            "Medeu",
+            "Shymbulak",
+            "Botanical Garden",
+            "Central Museum",
+            "Arbat",
+            "Ascension Cathedral",
+            "Panfilov Park",
+            "Kok Tobe",
+            "Medeu"
+        ],
+        "original_distance_km": 46.6,
+        "optimized_distance_km": 41.286,
+        "saved_distance_km": 5.314,
+        "improvement_percent": 11.4
+    }
+}

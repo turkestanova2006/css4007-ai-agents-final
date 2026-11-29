@@ -1,0 +1,96 @@
+[
+    {
+        "step": 1,
+        "tool": "find_attractions",
+        "result": [
+            {
+                "name": "Medeu",
+                "category": "Nature",
+                "estimated_cost_kzt": 3000,
+                "latitude": 43.1571,
+                "longitude": 77.0588,
+                "id": 1,
+                "destination": "Almaty"
+            },
+            {
+                "name": "Shymbulak",
+                "category": "Nature",
+                "estimated_cost_kzt": 8000,
+                "latitude": 43.128,
+                "longitude": 77.08,
+                "id": 2,
+                "destination": "Almaty"
+            },
+            {
+                "name": "Kok Tobe",
+                "category": "Nature",
+                "estimated_cost_kzt": 5000,
+                "latitude": 43.2333,
+                "longitude": 76.9767,
+                "id": 3,
+                "destination": "Almaty"
+            },
+            {
+                "name": "Botanical Garden",
+                "category": "Nature",
+                "estimated_cost_kzt": 2000,
+                "latitude": 43.222,
+                "longitude": 76.918,
+                "id": 6,
+                "destination": "Almaty"
+            },
+            {
+                "name": "First President Park",
+                "category": "Nature",
+                "estimated_cost_kzt": 0,
+                "latitude": 43.1935,
+                "longitude": 76.8885,
+                "id": 9,
+                "destination": "Almaty"
+            },
+            {
+                "name": "Terrenkur",
+                "category": "Nature",
+                "estimated_cost_kzt": 0,
+                "latitude": 43.227,
+                "longitude": 76.966,
+                "id": 19,
+                "destination": "Almaty"
+            },
+            {
+                "name": "Sairan Lake",
+                "category": "Nature",
+                "estimated_cost_kzt": 0,
+                "latitude": 43.241,
+                "longitude": 76.867,
+                "id": 20,
+                "destination": "Almaty"
+            }
+        ]
+    },
+    {
+        "step": 2,
+        "tool": "plan_route",
+        "result": {
+            "optimized_route": [
+                "Medeu",
+                "Shymbulak",
+                "Kok Tobe",
+                "Medeu"
+            ],
+            "distance_km": 28.835,
+            "activity_cost_kzt": 16000
+        }
+    },
+    {
+        "step": 3,
+        "tool": "check_budget",
+        "result": {
+            "total_cost_kzt": 16000,
+            "budget_kzt": 15000,
+            "within_budget": false,
+            "remaining_kzt": 0,
+            "shortage_kzt": 1000
+        }
+    }
+]
