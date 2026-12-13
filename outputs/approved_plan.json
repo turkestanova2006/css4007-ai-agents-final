@@ -1,0 +1,14 @@
+{
+    "status": "success",
+    "optimized_route": [
+        "Kok Tobe",
+        "Botanical Garden",
+        "Terrenkur",
+        "Kok Tobe"
+    ],
+    "distance_km": 9.963,
+    "activity_cost_kzt": 7000,
+    "budget_kzt": 15000,
+    "remaining_kzt": 8000,
+    "within_budget": true
+}

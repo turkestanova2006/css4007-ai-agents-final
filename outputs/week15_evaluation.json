@@ -1,0 +1,79 @@
+{
+    "week": 15,
+    "model": "gpt-4o-mini",
+    "registered_tools": 5,
+    "test_status": "PASSED",
+    "test_output": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                         [100%]\u001b[0m\n\u001b[33m============================== warnings summary ===============================\u001b[0m\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute\n\n<frozen importlib._bootstrap>:488\n  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\u001b[33m\u001b[32m32 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 5.18s\u001b[0m\u001b[0m\n",
+    "execution_limits": {
+        "max_steps": 8,
+        "max_tool_calls": 12,
+        "max_failures": 2
+    },
+    "execution_trace": [
+        {
+            "step": 1,
+            "tool": "calculate_trip_cost",
+            "status": "success",
+            "argument_fields": [
+                "activity_cost",
+                "food_cost",
+                "hotel_cost",
+                "transport_cost"
+            ],
+            "result": {
+                "transport_cost": 3000,
+                "hotel_cost": 8000,
+                "food_cost": 3000,
+                "activity_cost": 15000,
+                "total_cost_kzt": 29000
+            },
+            "state": {
+                "steps": 1,
+                "tool_calls": 1,
+                "failures": 0,
+                "status": "running"
+            }
+        },
+        {
+            "step": 2,
+            "tool": "replan_budget",
+            "status": "success",
+            "argument_fields": [
+                "budget",
+                "count",
+                "destination",
+                "interests"
+            ],
+            "result": {
+                "status": "success",
+                "optimized_route": [
+                    "Kok Tobe",
+                    "Botanical Garden",
+                    "Terrenkur",
+                    "Kok Tobe"
+                ],
+                "distance_km": 9.963,
+                "activity_cost_kzt": 7000,
+                "budget_kzt": 15000,
+                "remaining_kzt": 8000,
+                "within_budget": true
+            },
+            "state": {
+                "steps": 2,
+                "tool_calls": 2,
+                "failures": 0,
+                "status": "running"
+            }
+        },
+        {
+            "event": "stop",
+            "reason": "model_finished",
+            "state": {
+                "steps": 3,
+                "tool_calls": 2,
+                "failures": 0,
+                "status": "finished"
+            }
+        }
+    ]
+}

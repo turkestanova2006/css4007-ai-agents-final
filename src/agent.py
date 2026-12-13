@@ -162,3 +162,17 @@ TOOLS.append(
 )
 
 tool_functions["replan_budget"] = replan_budget
+
+
+# WEEK 15 RELIABILITY
+
+from src.reliable_agent import run_reliable
+
+
+def run_agent(user_request, **options):
+    return run_reliable(
+        user_request,
+        TOOLS,
+        tool_functions,
+        **options
+    )
