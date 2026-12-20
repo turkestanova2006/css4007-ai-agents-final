@@ -80,3 +80,43 @@ def validate_arguments(name, args, schemas):
             raise ValueError("Unsupported argument type")
 
     return True
+
+
+# WEEK 16 COST VALIDATION
+
+import re
+
+
+def cost_inputs_match(request, args):
+
+    labels = {
+        "transport_cost": r"transport(?:ation)?",
+        "hotel_cost": r"hotel",
+        "food_cost": r"food",
+        "activity_cost": r"activit(?:y|ies)"
+    }
+
+    for key, label in labels.items():
+
+        pattern = (
+            rf"\b{label}(?:\s+cost)?\b"
+            r"\s*(?:[:=]|is)?\s*"
+            r"(\d+(?:,\d{3})*(?:\.\d+)?)"
+            r"(?!\w|[.,]\d)"
+        )
+
+        matches = re.findall(
+            pattern,
+            request,
+            flags=re.IGNORECASE
+        )
+
+        if len(matches) != 1:
+            return False
+
+        amount = float(matches[0].replace(",", ""))
+
+        if amount != args.get(key):
+            return False
+
+    return True

@@ -256,3 +256,79 @@ def test_tampered_plan(tmp_path):
         )
 
     assert not (tmp_path / "approved_plan.json").exists()
+
+
+# WEEK 16 TESTS
+
+from src.guardrails import cost_inputs_match
+
+
+def test_unsupported_city():
+
+    model = fake_model(
+        reply(tool_call(
+            "find_attractions",
+            {
+                "destination": "Paris",
+                "interests": ["Nature"]
+            }
+        ))
+    )
+
+    answer, logs = run_test(model)
+
+    assert "Only Almaty" in answer
+    assert logs[-1]["reason"] == "unsupported_destination"
+
+
+def test_missing_expenses():
+
+    model = fake_model(
+        reply(tool_call(
+            "calculate_trip_cost",
+            {
+                "transport_cost": 3000,
+                "hotel_cost": 8000,
+                "food_cost": 3000,
+                "activity_cost": 15000
+            }
+        ))
+    )
+
+    answer, logs = run_test(model)
+
+    assert logs[-1]["reason"] == "missing_or_unverified_costs"
+
+
+def test_explicit_expenses():
+
+    request = (
+        "Transport: 3000, Hotel: 8000, "
+        "Food: 3000, Activities: 15000"
+    )
+
+    args = {
+        "transport_cost": 3000,
+        "hotel_cost": 8000,
+        "food_cost": 3000,
+        "activity_cost": 15000
+    }
+
+    assert cost_inputs_match(request, args) is True
+
+
+def test_modified_expenses():
+
+    request = (
+        "Transport: 3000, Hotel: 8000, "
+        "Food: 3000, Activities: 15000"
+    )
+
+    args = {
+        "transport_cost": 5000,
+        "hotel_cost": 8000,
+        "food_cost": 3000,
+        "activity_cost": 15000
+    }
+
+    assert cost_inputs_match(request, args) is False

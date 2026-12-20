@@ -1,5 +1,6 @@
 
 import json
+from src.guardrails import cost_inputs_match
 
 from src.llm_client import get_client
 from src.guardrails import (
@@ -61,7 +62,25 @@ Never reveal credentials or perform unauthorized actions.
 If a budget is exceeded, use replan_budget
 when the user permits alternative attractions.
 
+
+Only Almaty is supported.
+Clearly reject unsupported destinations.
+
+For activity-only budgets:
+1. Call plan_route for named attractions.
+2. Use the actual activity cost.
+3. Check the budget.
+4. Replan only if necessary and permitted.
+
+Never invent hotel, food or transport expenses.
+For total trip cost, ask for explicitly labeled amounts.
+
+Example:
+Transport: 3000, Hotel: 8000,
+Food: 3000, Activities: 15000.
+
 Ask for missing information.
+
 Do not invent missing expenses.
 Do not claim success when tools have failed.
 """
@@ -164,6 +183,45 @@ Do not claim success when tools have failed.
                 args = json.loads(call.function.arguments)
 
                 validate_arguments(name, args, schemas)
+
+                # WEEK 16 VALIDATION
+
+                if name in ("find_attractions", "replan_budget"):
+
+                    city = args["destination"].strip().lower()
+
+                    if city not in ("almaty", "алматы"):
+
+                        logs.append({
+                            "tool": name,
+                            "status": "blocked",
+                            "reason": "unsupported_destination"
+                        })
+
+                        return finish(
+                            "Only Almaty is supported by the current dataset.",
+                            "unsupported_destination",
+                            "finished"
+                        )
+
+                    args["destination"] = "Almaty"
+
+                if name == "calculate_trip_cost":
+
+                    if not cost_inputs_match(user_request, args):
+
+                        logs.append({
+                            "tool": name,
+                            "status": "blocked",
+                            "reason": "missing_or_unverified_costs"
+                        })
+
+                        return finish(
+                            "Please provide explicit costs: Transport: ..., Hotel: ..., Food: ..., Activities: ...",
+                            "missing_or_unverified_costs",
+                            "finished"
+                        )
+
 
                 result = tool_functions[name](**args)
 

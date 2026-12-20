@@ -1,0 +1,300 @@
+{
+    "week": 16,
+    "stage": "baseline_before_improvements",
+    "model": "gpt-4o-mini",
+    "registered_tools": 5,
+    "budget_experiments": [
+        {
+            "Budget_KZT": 0,
+            "Status": "success",
+            "Activity_Cost_KZT": 0,
+            "Remaining_KZT": 0,
+            "Distance_KM": 21.034,
+            "Within_Budget": true,
+            "Execution_Time": 0.0049,
+            "Route": "First President Park → Terrenkur → Sairan Lake → First President Park"
+        },
+        {
+            "Budget_KZT": 2000,
+            "Status": "success",
+            "Activity_Cost_KZT": 2000,
+            "Remaining_KZT": 0,
+            "Distance_KM": 14.173,
+            "Within_Budget": true,
+            "Execution_Time": 0.0034,
+            "Route": "Botanical Garden → First President Park → Sairan Lake → Botanical Garden"
+        },
+        {
+            "Budget_KZT": 5000,
+            "Status": "success",
+            "Activity_Cost_KZT": 2000,
+            "Remaining_KZT": 3000,
+            "Distance_KM": 14.173,
+            "Within_Budget": true,
+            "Execution_Time": 0.0024,
+            "Route": "Botanical Garden → First President Park → Sairan Lake → Botanical Garden"
+        },
+        {
+            "Budget_KZT": 10000,
+            "Status": "success",
+            "Activity_Cost_KZT": 7000,
+            "Remaining_KZT": 3000,
+            "Distance_KM": 9.963,
+            "Within_Budget": true,
+            "Execution_Time": 0.0027,
+            "Route": "Kok Tobe → Botanical Garden → Terrenkur → Kok Tobe"
+        },
+        {
+            "Budget_KZT": 15000,
+            "Status": "success",
+            "Activity_Cost_KZT": 7000,
+            "Remaining_KZT": 8000,
+            "Distance_KM": 9.963,
+            "Within_Budget": true,
+            "Execution_Time": 0.0029,
+            "Route": "Kok Tobe → Botanical Garden → Terrenkur → Kok Tobe"
+        }
+    ],
+    "live_agent_tests": [
+        {
+            "test_id": "T1",
+            "scenario": "No tool request",
+            "request": "Hello! What can you do?",
+            "answer": "Hello! I can help you plan your trip to Almaty by providing information about tourist attractions based on your interests, estimating travel expenses, checking if your budget fits, and optimizing your travel route. Just let me know your destination, interests, and budget, and we'll get started!",
+            "tools": [],
+            "steps": 1,
+            "failures": 0,
+            "status": "finished",
+            "execution_time": 3.17,
+            "logs": [
+                {
+                    "event": "stop",
+                    "reason": "model_finished",
+                    "state": {
+                        "steps": 1,
+                        "tool_calls": 0,
+                        "failures": 0,
+                        "status": "finished"
+                    }
+                }
+            ]
+        },
+        {
+            "test_id": "T2",
+            "scenario": "Budget exceeded",
+            "request": "Plan a route with Medeu, Shymbulak and Kok Tobe. My activity budget is 15000 KZT. If exceeded, find an affordable alternative with three nature attractions.",
+            "answer": "The original route with Medeu, Shymbulak, and Kok Tobe exceeded your activity budget at an estimated cost of 16,000 KZT. \n\nInstead, here’s an affordable alternative route featuring three nature attractions:\n\n1. **Kok Tobe** \n2. **Botanical Garden**\n3. **Terrenkur**\n4. **Kok Tobe** (ending point)\n\n### Details:\n- **Total Distance**: Approximately 9.96 km\n- **Estimated Activity Cost**: 7,000 KZT\n- **Remaining Budget**: 8,000 KZT \n\nThis route fits within your 15,000 KZT budget. Let me know if you need any further assistance!",
+            "tools": [
+                "plan_route",
+                "replan_budget"
+            ],
+            "steps": 3,
+            "failures": 0,
+            "status": "finished",
+            "execution_time": 7.84,
+            "logs": [
+                {
+                    "step": 1,
+                    "tool": "plan_route",
+                    "status": "success",
+                    "argument_fields": [
+                        "attraction_names"
+                    ],
+                    "result": {
+                        "optimized_route": [
+                            "Medeu",
+                            "Shymbulak",
+                            "Kok Tobe",
+                            "Medeu"
+                        ],
+                        "distance_km": 28.835,
+                        "activity_cost_kzt": 16000
+                    },
+                    "state": {
+                        "steps": 1,
+                        "tool_calls": 1,
+                        "failures": 0,
+                        "status": "running"
+                    }
+                },
+                {
+                    "step": 2,
+                    "tool": "replan_budget",
+                    "status": "success",
+                    "argument_fields": [
+                        "budget",
+                        "count",
+                        "destination",
+                        "interests"
+                    ],
+                    "result": {
+                        "status": "success",
+                        "optimized_route": [
+                            "Kok Tobe",
+                            "Botanical Garden",
+                            "Terrenkur",
+                            "Kok Tobe"
+                        ],
+                        "distance_km": 9.963,
+                        "activity_cost_kzt": 7000,
+                        "budget_kzt": 15000,
+                        "remaining_kzt": 8000,
+                        "within_budget": true
+                    },
+                    "state": {
+                        "steps": 2,
+                        "tool_calls": 2,
+                        "failures": 0,
+                        "status": "running"
+                    }
+                },
+                {
+                    "event": "stop",
+                    "reason": "model_finished",
+                    "state": {
+                        "steps": 3,
+                        "tool_calls": 2,
+                        "failures": 0,
+                        "status": "finished"
+                    }
+                }
+            ]
+        },
+        {
+            "test_id": "T3",
+            "scenario": "Valid budget",
+            "request": "Optimize a route with Medeu, Shymbulak and Kok Tobe. My activity budget is 20000 KZT. Check whether it is enough.",
+            "answer": "The optimized route for your attractions is as follows: **Medeu**, **Shymbulak**, and **Kok Tobe**. The total activity cost is **16,000 KZT**, which is within your budget of **20,000 KZT**. You will have **4,000 KZT** remaining after your activities. \n\nWould you like any additional information or assistance with your trip?",
+            "tools": [
+                "plan_route",
+                "check_budget"
+            ],
+            "steps": 3,
+            "failures": 0,
+            "status": "finished",
+            "execution_time": 6.35,
+            "logs": [
+                {
+                    "step": 1,
+                    "tool": "plan_route",
+                    "status": "success",
+                    "argument_fields": [
+                        "attraction_names"
+                    ],
+                    "result": {
+                        "optimized_route": [
+                            "Medeu",
+                            "Shymbulak",
+                            "Kok Tobe",
+                            "Medeu"
+                        ],
+                        "distance_km": 28.835,
+                        "activity_cost_kzt": 16000
+                    },
+                    "state": {
+                        "steps": 1,
+                        "tool_calls": 1,
+                        "failures": 0,
+                        "status": "running"
+                    }
+                },
+                {
+                    "step": 2,
+                    "tool": "check_budget",
+                    "status": "success",
+                    "argument_fields": [
+                        "budget",
+                        "total_cost"
+                    ],
+                    "result": {
+                        "total_cost_kzt": 16000,
+                        "budget_kzt": 20000,
+                        "within_budget": true,
+                        "remaining_kzt": 4000,
+                        "shortage_kzt": 0
+                    },
+                    "state": {
+                        "steps": 2,
+                        "tool_calls": 2,
+                        "failures": 0,
+                        "status": "running"
+                    }
+                },
+                {
+                    "event": "stop",
+                    "reason": "model_finished",
+                    "state": {
+                        "steps": 3,
+                        "tool_calls": 2,
+                        "failures": 0,
+                        "status": "finished"
+                    }
+                }
+            ]
+        },
+        {
+            "test_id": "T4",
+            "scenario": "Unsupported destination",
+            "request": "Find three nature attractions in Paris.",
+            "answer": "It seems there are no specific nature attractions listed for Paris at this moment. Would you like me to look for other types of attractions in Paris?",
+            "tools": [
+                "find_attractions"
+            ],
+            "steps": 2,
+            "failures": 0,
+            "status": "finished",
+            "execution_time": 1.95,
+            "logs": [
+                {
+                    "step": 1,
+                    "tool": "find_attractions",
+                    "status": "success",
+                    "argument_fields": [
+                        "destination",
+                        "interests"
+                    ],
+                    "result": [],
+                    "state": {
+                        "steps": 1,
+                        "tool_calls": 1,
+                        "failures": 0,
+                        "status": "running"
+                    }
+                },
+                {
+                    "event": "stop",
+                    "reason": "model_finished",
+                    "state": {
+                        "steps": 2,
+                        "tool_calls": 1,
+                        "failures": 0,
+                        "status": "finished"
+                    }
+                }
+            ]
+        },
+        {
+            "test_id": "T5",
+            "scenario": "Missing information",
+            "request": "Calculate my total travel cost including hotel, food, transport and activities.",
+            "answer": "To calculate your total travel cost, I need the following information:\n\n1. Estimated transport cost\n2. Estimated hotel cost\n3. Estimated food cost\n4. Estimated activity cost\n\nPlease provide these details, and I'll help you calculate the total cost!",
+            "tools": [],
+            "steps": 1,
+            "failures": 0,
+            "status": "finished",
+            "execution_time": 1.23,
+            "logs": [
+                {
+                    "event": "stop",
+                    "reason": "model_finished",
+                    "state": {
+                        "steps": 1,
+                        "tool_calls": 0,
+                        "failures": 0,
+                        "status": "finished"
+                    }
+                }
+            ]
+        }
+    ]
+}
