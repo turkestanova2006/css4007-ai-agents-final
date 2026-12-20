@@ -1029,3 +1029,65 @@ A-level projects add two further expectations:
 The objective is not to reward the largest application or the most complicated framework.
 
 The objective is to develop students who can design, implement, evaluate, and understand useful AI systems.
+# AlmaTrip AI — Travel Planning Assistant
+
+An AI-powered travel planning assistant for Almaty,
+Kazakhstan.
+
+## Main Features
+
+- JSON-based attraction dataset
+- Attraction search
+- Route optimization
+- Cost calculation
+- Budget validation
+- Automatic replanning
+- AI tool calling
+- Memory and guardrails
+- Human approval
+- Multilingual website
+
+## Technology Stack
+
+- Python
+- OpenAI API
+- OR-Tools
+- JSON
+- HTML
+- CSS
+- JavaScript
+- Pytest
+
+## Final Evaluation
+
+| Metric | Result |
+|---|---|
+| Attractions | 20 |
+| Registered tools | 5 |
+| Unit tests | 36/36 passed |
+| Test success rate | 100% |
+
+## Installation
+
+pip install -r requirements.txt
+
+## Testing
+
+python -m pytest tests -v
+
+## Project Documentation
+
+- reports/week-17.md
+- reports/final-report.md
+- reports/paper-selection.md
+- outputs/week17_evaluation.json
+
+## Research Paper
+
+ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue
+
+https://arxiv.org/abs/2611.14925
+
+## Author
+
+Aida Turkestanova
