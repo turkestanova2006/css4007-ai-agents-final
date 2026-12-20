@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlmaTrip AI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f7f8f3;color:#18352f}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h2{margin:0}
+select,input,button{font:inherit;padding:9px 11px;border:1px solid #b5cdc3;border-radius:10px;background:#fff;color:#18352f}
+button{cursor:pointer}
+button.primary{background:#176b54;color:#fff;border:0;min-height:42px}
+button:disabled{opacity:.5;cursor:default}
+.hero{position:relative;overflow:hidden;margin:16px 0;padding:34px 36px;border-radius:26px;background:linear-gradient(115deg,#113b32 5%,#1b6b54 72%,#387e65);color:#fff;min-height:200px}
+.hero:after{content:'';position:absolute;right:0;bottom:0;width:45%;height:95%;background:linear-gradient(160deg,#9fc9ae55,#e5edca55);clip-path:polygon(0 100%,24% 48%,35% 62%,60% 15%,100% 78%,100% 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:70%}
+.kicker{font-size:.73rem;letter-spacing:.18em;color:#c5ead6;font-weight:700}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;margin:.7rem 0}
+.hero p{color:#e3f1e8;font-size:1.02rem;line-height:1.5}
+.tag{display:inline-block;border:1px solid #ffffff66;border-radius:40px;padding:5px 12px;font-size:.72rem;letter-spacing:.08em}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nav button{border-radius:30px}
+.nav button.on{background:#176b54;color:#fff;border-color:#176b54}
+.search{width:100%;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dfe8e1;border-radius:17px;padding:14px}
+.card h3{margin:6px 0 2px}
+.ico{height:60px;display:flex;align-items:center;justify-content:center;font-size:2rem;border-radius:13px}
+.muted{color:#526b61;font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row>*{flex:1}
+a.btn{display:inline-block;text-decoration:none;text-align:center;border:1px solid #b5cdc3;border-radius:10px;padding:9px;color:#176b54;font-weight:600;background:#fff;font-size:.9rem}
+.panel{background:#fff;border:1px solid #dfe8e1;border-radius:17px;padding:16px;margin:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.metric{background:#fff;border:1px solid #dfe8e1;border-radius:14px;padding:14px}
+.metric b{display:block;font-size:1.3rem;color:#176b54}
+.ok{background:#dff2e7;border-radius:10px;padding:10px;margin:8px 0}
+.warn{background:#fdf0d5;border-radius:10px;padding:10px;margin:8px 0}
+.info{background:#e3eef7;border-radius:10px;padding:10px;margin:8px 0}
+.bar{height:10px;background:#e3ece7;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#176b54}
+.cols{display:grid;grid-template-columns:1fr 1.8fr;gap:14px}
+#routeMap,#nearMap{height:420px;border-radius:16px;border:1px solid #c8dcd2}
+.step{border:1px solid #dfe8e1;border-radius:12px;padding:10px;margin:6px 0;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{border:1px solid #b5cdc3;border-radius:30px;padding:6px 12px;background:#fff;cursor:pointer}
+.chips input{display:none}
+.chips label.sel{background:#176b54;color:#fff}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:85%;white-space:pre-wrap}
+.msg.user{background:#176b54;color:#fff;margin-left:auto}
+.msg.bot{background:#fff;border:1px solid #dfe8e1}
+.pin{border:2px solid #fff;border-radius:50%;width:26px;height:26px;background:#176b54;color:#fff;display:grid;place-items:center;font-size:13px;box-shadow:0 1px 5px #0005}
+.pin.food{background:#c36f32}.pin.me{background:#245fd4}
+.hidden{display:none}
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid #dfe8e1;padding:8px;text-align:left}
+canvas{max-width:100%}
+footer{text-align:center;margin-top:30px;color:#526b61;font-size:.85rem}
+@media(max-width:700px){.hero-copy{max-width:100%}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h2>🏔️ AlmaTrip AI</h2>
+<select id="lang"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+<div class="hero"><div class="hero-copy"><div class="kicker" id="t_eyebrow"></div><h1 id="t_hero"></h1><p id="t_hero_desc"></p><span class="tag" id="t_hero_tag"></span></div></div>
+<div class="nav" id="nav"></div>
+<input class="search" id="search">
+
+<!-- EXPLORE -->
+<section id="v_explore">
+  <h2 id="t_explore"></h2>
+  <select id="catSel"></select>
+  <p class="muted" id="foundCount"></p>
+  <div class="grid" id="cards"></div>
+  <p class="muted" id="t_price_note"></p>
+</section>
+
+<!-- PLANNER -->
+<section id="v_planner" class="hidden">
+  <h2 id="t_plan_title"></h2><p class="muted" id="t_plan_desc"></p>
+  <div class="panel">
+    <div class="chips" id="modeChips"></div>
+    <p><label id="t_budget"></label><br><input type="number" id="budget" value="15000" min="0" step="1000"></p>
+    <div id="autoBox">
+      <p class="muted" id="t_interests"></p><div class="chips" id="interestChips"></div>
+      <p><label id="t_count"></label> <input type="number" id="count" value="3" min="2" max="4" style="width:80px"></p>
+    </div>
+    <div id="manualBox" class="hidden"><p class="muted" id="t_places"></p><div class="chips" id="placeChips"></div></div>
+    <p><button class="primary" id="gen" style="width:100%"></button></p>
+  </div>
+  <div id="planOut"></div>
+</section>
+
+<!-- NEARBY -->
+<section id="v_nearby" class="hidden">
+  <h2 id="t_nearby"></h2><p class="muted" id="t_map_intro"></p><div class="info" id="t_location_privacy"></div>
+  <div class="row">
+    <button class="primary" id="locBtn"></button><button id="resetBtn"></button>
+    <select id="nearPlace"></select><select id="kind"></select>
+    <select id="radius"><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option><option value="3000">3 km</option></select>
+    <button class="primary" id="findBtn"></button>
+  </div>
+  <p class="muted" id="nearStatus"></p>
+  <div id="nearMap"></div>
+  <div class="grid" id="nearList" style="margin-top:12px"></div>
+</section>
+
+<!-- FAVORITES -->
+<section id="v_favorites" class="hidden"><h2 id="t_favorites"></h2><p class="muted" id="t_favorites_note"></p><div class="grid" id="favCards"></div><div class="info" id="noFav"></div></section>
+
+<!-- CHAT -->
+<section id="v_chat" class="hidden">
+  <h2 id="t_assistant_title"></h2><p class="muted" id="t_assistant_desc"></p>
+  <div class="info" id="t_example"></div>
+  <div class="panel">
+    <p class="muted" id="t_key_hint"></p>
+    <input type="password" id="apiKey" placeholder="OpenAI API Key (sk-...)" style="width:100%">
+    <p class="muted" id="t_chat_note"></p>
+  </div>
+  <div id="chatLog"></div>
+  <div class="row"><input id="chatIn" style="flex:4"><button class="primary" id="chatSend"></button><button id="chatClear"></button></div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="v_analytics" class="hidden">
+  <h2 id="t_evaluation"></h2><p class="muted" id="t_eval_desc"></p>
+  <div class="metrics" id="anMetrics"></div>
+  <table id="anTable"></table>
+  <h3 id="t_cost_chart"></h3><canvas id="chart1" height="140"></canvas>
+  <h3 id="t_distance_chart"></h3><canvas id="chart2" height="140"></canvas>
+</section>
+
+<footer id="t_footer"></footer>
+</div>
+
+<script>
+/* ================= ДЕРЕКТЕР (DATA) =================
+   Алғашқы 8 орын — GitHub-тағы almaty_attractions.json-нан.
+   Қалған орындардың бағасы/координаты шамамен: өз JSON-ыңмен ауыстыр! */
+const DATA = [
+ {name:"Medeu",category:"Nature",cost:3000,lat:43.1571,lon:77.0588},
+ {name:"Shymbulak",category:"Nature",cost:8000,lat:43.128,lon:77.08},
+ {name:"Kok Tobe",category:"Nature",cost:5000,lat:43.2333,lon:76.9767},
+ {name:"Panfilov Park",category:"History",cost:0,lat:43.258,lon:76.953},
+ {name:"Central Museum",category:"Museum",cost:2500,lat:43.2358,lon:76.9449},
+ {name:"Botanical Garden",category:"Nature",cost:2000,lat:43.222,lon:76.918},
+ {name:"Arbat",category:"Shopping",cost:0,lat:43.261,lon:76.939},
+ {name:"Ascension Cathedral",category:"History",cost:0,lat:43.2581,lon:76.9531},
+ {name:"First President Park",category:"Nature",cost:0,lat:43.209,lon:76.894},
+ {name:"Central Park",category:"Nature",cost:0,lat:43.2565,lon:76.966},
+ {name:"Almaty Zoo",category:"Entertainment",cost:1500,lat:43.2578,lon:76.939},
+ {name:"Green Bazaar",category:"Shopping",cost:0,lat:43.2615,lon:76.9546},
+ {name:"Republic Square",category:"History",cost:0,lat:43.2379,lon:76.9456},
+ {name:"Almaty Museum",category:"Museum",cost:3500,lat:43.233,lon:76.956},
+ {name:"Kasteev Museum",category:"Museum",cost:1500,lat:43.2377,lon:76.947},
+ {name:"Abay Opera House",category:"Culture",cost:5000,lat:43.2527,lon:76.9433},
+ {name:"Almaty Arena",category:"Entertainment",cost:4000,lat:43.2175,lon:76.885},
+ {name:"Esentai Mall",category:"Shopping",cost:0,lat:43.2177,lon:76.9288},
+ {name:"Terrenkur",category:"Nature",cost:0,lat:43.22,lon:76.965},
+ {name:"Sairan Lake",category:"Nature",cost:0,lat:43.227,lon:76.869}
+];
+const NAMES = {
+ "Medeu":["Медеу","Медеу"],"Shymbulak":["Шымбұлақ","Шымбулак"],"Kok Tobe":["Көктөбе","Кок-Тобе"],
+ "Panfilov Park":["Панфилов саябағы","Парк Панфиловцев"],"Central Museum":["Орталық музей","Центральный музей"],
+ "Botanical Garden":["Ботаникалық бақ","Ботанический сад"],"Arbat":["Арбат","Арбат"],
+ "Ascension Cathedral":["Вознесенск соборы","Вознесенский собор"],"First President Park":["Тұңғыш Президент саябағы","Парк Первого Президента"],
+ "Central Park":["Орталық саябақ","Центральный парк"],"Almaty Zoo":["Алматы хайуанаттар бағы","Алматинский зоопарк"],
+ "Green Bazaar":["Көк базар","Зелёный базар"],"Republic Square":["Республика алаңы","Площадь Республики"],
+ "Almaty Museum":["Алматы музейі","Музей Алматы"],"Kasteev Museum":["Қастеев музейі","Музей Кастеева"],
+ "Abay Opera House":["Абай атындағы опера театры","Театр оперы имени Абая"],"Almaty Arena":["Алматы Арена","Алматы Арена"],
+ "Esentai Mall":["Esentai Mall","Esentai Mall"],"Terrenkur":["Терренкур","Терренкур"],"Sairan Lake":["Сайран көлі","Озеро Сайран"]
+};
+const CATS = {Nature:["Табиғат","Природа","Nature","🌿","#d9eee5"],History:["Тарих","История","History","🏛️","#f4e7cc"],
+ Museum:["Музейлер","Музеи","Museums","🎨","#e8e2f3"],Shopping:["Сауда","Шопинг","Shopping","🛍️","#f9e5df"],
+ Entertainment:["Ойын-сауық","Развлечения","Entertainment","🎡","#dcebf6"],Culture:["Мәдениет","Культура","Culture","🎭","#eee4d9"]};
+
+/* ================= ТІЛДЕР (kk, ru, en) ================= */
+const T = {
+ eyebrow:["АЛМАТЫНЫ ӨЗІҢШЕ ТАНЫ","ОТКРОЙ АЛМАТЫ ПО-СВОЕМУ","EXPLORE ALMATY YOUR WAY"],
+ hero:["Саяхатыңды өзің жоспарла.","Твой город. Твой маршрут.","Your city. Your adventure."],
+ hero_desc:["Қызықты орындарды тап, бюджетіңе сай маршрут құрастыр және AI көмекшіден кеңес ал.","Найди интересные места, составь маршрут по бюджету и получи помощь AI.","Find places you love, build a route within your budget, and get help from AI."],
+ hero_tag:["АЛМАТЫ · ҚАЗАҚСТАН","АЛМАТЫ · КАЗАХСТАН","ALMATY · KAZAKHSTAN"],
+ planner:["Маршрут","Маршрут","Trip planner"],explore:["Орындарды іздеу","Поиск мест","Explore"],
+ nearby:["Карта және кафе","Карта и кафе","Map & cafes"],favorites:["Таңдаулылар","Избранное","Favorites"],
+ chat:["AI көмекші","AI-помощник","AI assistant"],analytics:["Талдау","Аналитика","Analytics"],
+ search:["Қай жерге барғың келеді? (мысалы: Медеу, музей, саябақ)","Куда хочешь пойти? (например: Медеу, музей, парк)","Where would you like to go? (e.g. Medeu, museum, park)"],
+ found:["Табылған орындар","Найдено мест","Places found"],all:["Барлығы","Все","All"],
+ free:["Тегін","Бесплатно","Free"],estimate:["Болжамды құны","Примерная стоимость","Estimated cost"],
+ choose:["Маршрутқа қосу","Добавить в маршрут","Add to route"],fav:["Сақтау ♡","Сохранить ♡","Save ♡"],unfav:["Сақталған ♥","Сохранено ♥","Saved ♥"],
+ directions:["Google Maps-та жолды ашу","Открыть маршрут в Google Maps","Open directions in Google Maps"],
+ price_note:["Бағалар — оқу жобасындағы үлгілік бағалар. Қонақүй, тамақ және көлік кірмейді.","Цены примерные, из учебного набора данных. Отель, еда и транспорт не включены.","Sample dataset prices. Hotel, food and transport are excluded."],
+ plan_title:["Маршрутыңды құрастыр","Создай свой маршрут","Build your itinerary"],
+ plan_desc:["Қызығушылығыңды таңда немесе нақты орындарды белгіле.","Выбери интересы или конкретные места.","Choose your interests or select specific places."],
+ auto:["Бюджет бойынша автоматты","Автоматически по бюджету","Automatic by budget"],manual:["Орындарды өзім таңдаймын","Выберу места сам(а)","Choose places myself"],
+ interests:["Қызығушылықтарың","Твои интересы","Your interests"],budget:["Белсенділік бюджеті (₸)","Бюджет посещений (₸)","Activity budget (₸)"],
+ count:["Орын саны (2–4)","Количество мест (2–4)","Number of places (2–4)"],places:["Баратын орындар (2–20)","Места для посещения (2–20)","Places to visit (2–20)"],
+ generate:["Маршрут құрастыру","Построить маршрут","Build my route"],
+ sel_interest:["Кемінде бір қызығушылықты таңда.","Выбери хотя бы один интерес.","Select at least one interest."],
+ sel_places:["2–20 орын таңда.","Выбери от 2 до 20 мест.","Choose 2–20 places."],
+ no_plan:["Осы талаптарға сай маршрут табылмады. Бюджетті немесе санатты өзгерт.","Маршрут не найден. Измени бюджет или категорию.","No feasible route. Try a different budget or category."],
+ empty_plan:["Маршрут әлі жоқ.","Маршрута пока нет.","No route yet."],
+ result:["Сенің маршрутың","Твой маршрут","Your itinerary"],within:["Маршрут бюджетке сай","Маршрут укладывается в бюджет","Route is within budget"],
+ over:["Бюджет жеткіліксіз.","Бюджета недостаточно.","Budget exceeded."],
+ spent:["Шығын","Расходы","Estimated cost"],left:["Қалған ақша","Остаток","Remaining"],shortage:["Жетіспейді","Не хватает","Shortage"],
+ distance:["Арақашықтық","Расстояние","Distance"],ret:["Бастапқы орынға қайту","Возвращение к началу","Return to start"],
+ map_note:["Түзу сызықпен есептелген қашықтық.","Расстояние по прямой.","Straight-line distance."],
+ save:["Жоспарды JSON ретінде жүктеу","Скачать план JSON","Download plan as JSON"],
+ map_intro:["Картадан орын таңда немесе өз орныңды анықта. Жақын кафелерді, мейрамханаларды ізде.","Выбери место на карте или определи геопозицию. Найди кафе и рестораны рядом.","Select a place on the map or locate yourself. Find cafes and restaurants nearby."],
+ privacy:["Геопозиция тек рұқсат бергенде анықталады. Іздегенде карта орталығы Overpass сервисіне жіберіледі.","Геопозиция определяется только с разрешения. При поиске центр карты отправляется в Overpass.","Location is requested only with permission. Nearby search sends the map center to Overpass."],
+ loc:["Менің геопозициям","Моя геопозиция","My location"],reset:["Геопозицияны өшіру","Удалить геопозицию","Clear location"],
+ find:["Жақын жерлерді табу","Найти рядом","Find nearby"],center:["Орынды таңда","Выбери место","Choose a place"],
+ cafes:["Кафелер","Кафе","Cafes"],restaurants:["Мейрамханалар","Рестораны","Restaurants"],food:["Тез тамақтану","Фастфуд","Fast food"],pharmacy:["Дәріхана","Аптеки","Pharmacies"],hotel:["Қонақүй","Отели","Hotels"],
+ waiting:["Іздеу жүріп жатыр…","Идёт поиск…","Searching…"],none:["Дерек табылмады.","Нет данных.","No data."],
+ err:["Карта сервисі жауап бермеді.","Картографический сервис не ответил.","Map service unavailable."],
+ denied:["Геопозиция алынбады.","Не удалось получить геопозицию.","Location unavailable."],
+ straight:["Түзу қашықтық","По прямой","Straight-line"],
+ no_fav:["Әзірге таңдаулы орындар жоқ.","Пока нет избранных.","No favorites yet."],fav_note:["Таңдаулылар осы браузерде сақталады.","Избранное хранится в этом браузере.","Favorites are stored in this browser."],
+ assistant_title:["AI саяхат көмекшісі","Твой AI-помощник","Your AI travel assistant"],
+ assistant_desc:["Алматы туралы сұрақ қой. AI бес құрал арқылы жұмыс істейді.","Задай вопрос об Алматы. AI использует инструменты.","Ask about Almaty. AI uses tools."],
+ example:["Мысалы: 15 000 теңгеге табиғатқа арналған маршрут құр.","Например: составь маршрут по природе на 15 000 тенге.","Example: plan a nature trip with a budget of 15000 KZT."],
+ key_hint:["OpenAI API кілтін енгізсең, AI жауап береді. Кілтсіз — жергілікті тексерілген жоспарлаушы жұмыс істейді. Кілт тек осы бетте, браузер жадында ғана қалады.","С ключом OpenAI отвечает AI. Без ключа работает локальный проверенный планировщик. Ключ остаётся только в памяти этой страницы.","With an OpenAI key the AI answers. Without it the local verified planner is used. The key stays in this page's memory only."],
+ chat_note:["Бағалар — болжамды. Қонақүй, көлік, тамақ құнын ойдан шығармаймыз.","Цены примерные. Отель, еда и транспорт не выдумываются.","Prices are samples. Hotel, food and transport costs are never invented."],
+ prompt:["Алматы туралы сұрақ қой…","Спроси об Алматы…","Ask about Almaty…"],send:["Жіберу","Отправить","Send"],clear:["Тазалау","Очистить","Clear"],
+ verified:["Алматы бойынша тексерілген маршрут","Проверенный маршрут по Алматы","Verified Almaty itinerary"],
+ chat_fail:["Сұранысты түсінбедім. Бюджетті көрсет, мысалы: «15000 теңгеге 3 орын».","Не понял запрос. Укажи бюджет, например: «3 места на 15000 тенге».","I did not get that. Give a budget, e.g. “3 places for 15000 KZT”."],
+ evaluation:["Жоба нәтижелері","Результаты проекта","Project evaluation"],eval_desc:["Табиғи орындарға арналған бес бюджет сценарийі.","Пять бюджетных сценариев для природных мест.","Five budget scenarios for nature attractions."],
+ attractions:["Туристік орындар","Достопримечательности","Attractions"],tools:["AI құралдары","AI-инструменты","AI tools"],
+ cost_chart:["Бюджет және шығын","Бюджет и расходы","Budget and spending"],distance_chart:["Бюджет және қашықтық","Бюджет и расстояние","Budget and distance"],
+ footer:["Оқу жобасы · Алматы · Python, OpenAI, OR-Tools, Streamlit","Учебный проект · Алматы · Python, OpenAI, OR-Tools, Streamlit","Student project · Almaty · Python, OpenAI, OR-Tools, Streamlit"],
+ added:["Орын қосылды","Место добавлено","Place added"]
+};
+const NAVS=["planner","explore","nearby","favorites","chat","analytics"];
+
+/* ================= ЖАЙ-КҮЙ (STATE) ================= */
+let lang = localStorage.getItem("lang") || "kk";
+let nav = "explore", mode = "auto";
+let picked = [], interests = ["Nature"];
+let favs = JSON.parse(localStorage.getItem("favs") || "[]");
+let lastPlan = null, chatHist = [];
+const $ = id => document.getElementById(id);
+const L_ = () => ({kk:0,ru:1,en:2})[lang];
+const tr = k => T[k][L_()];
+const pname = n => L_()<2 ? NAMES[n][L_()] : n;
+const cname = c => CATS[c][L_()];
+const money = v => Math.round(v).toLocaleString("ru-RU").replace(/\u00a0/g," ") + " ₸";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byName = Object.fromEntries(DATA.map(p => [p.name,p]));
+const norm = s => String(s).normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/-/g," ").trim();
+
+/* ================= ЖОСПАРЛАУ ЛОГИКАСЫ (tools.py аналогы) ================= */
+function haversine(a,b){const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;
+  const t=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;
+  return 6371*2*Math.asin(Math.sqrt(Math.min(1,t)));}
+function perms(a){if(a.length<=1)return [a];const o=[];a.forEach((x,i)=>perms(a.filter((_,j)=>j!==i)).forEach(p=>o.push([x,...p])));return o;}
+function planRoute(names){ // бастапқы орыннан басталып, қайтып оралатын ең қысқа жол
+  const pts=names.map(n=>byName[n]); const first=pts[0], rest=pts.slice(1);
+  let best=null,bd=Infinity;
+  const ps = rest.length<=7 ? perms(rest) : [nearestOrder(first,rest)];
+  for(const p of ps){const seq=[first,...p,first];let d=0;for(let i=0;i<seq.length-1;i++)d+=haversine(seq[i],seq[i+1]);if(d<bd){bd=d;best=seq;}}
+  return {route:best.map(p=>p.name),distance:bd,cost:pts.reduce((s,p)=>s+p.cost,0)};
+}
+function nearestOrder(first,rest){const out=[];let cur=first,pool=rest.slice();while(pool.length){pool.sort((a,b)=>haversine(cur,a)-haversine(cur,b));cur=pool.shift();out.push(cur);}return out;}
+function combos(arr,k){if(k===0)return [[]];if(arr.length<k)return [];const [h,...t]=arr;return [...combos(t,k-1).map(c=>[h,...c]),...combos(t,k)];}
+function replanBudget(cats,budget,count){
+  const pool=DATA.filter(p=>cats.includes(p.category));
+  let best=null;
+  for(const g of combos(pool,count)){
+    const c=g.reduce((s,p)=>s+p.cost,0); if(c>budget)continue;
+    const key=[new Set(g.map(p=>p.category)).size,c,g.map(p=>p.name).join("|")];
+    if(!best||key[0]>best.key[0]||(key[0]===best.key[0]&&(key[1]>best.key[1]||(key[1]===best.key[1]&&key[2]>best.key[2]))))best={g,key};
+  }
+  if(!best)return {status:"no_plan"};
+  return finishPlan(best.g.map(p=>p.name),budget);
+}
+function finishPlan(names,budget){
+  const r=planRoute(names);const within=r.cost<=budget;
+  return {status:"success",route:r.route,cost:r.cost,distance:r.distance,budget,within,
+          remaining:budget-r.cost,shortage:Math.max(0,r.cost-budget)};
+}
+
+/* ================= ҚОЛДАНУШЫ ИНТЕРФЕЙСІ ================= */
+function setStatic(){
+  document.documentElement.lang=lang;
+  for(const k of ["eyebrow","hero","hero_desc","hero_tag","explore","plan_title","plan_desc","favorites","assistant_title","assistant_desc","chat_note","evaluation","eval_desc","cost_chart","distance_chart","footer","nearby","map_intro","price_note","fav_note"]){
+    const m={ "explore":"t_explore","plan_title":"t_plan_title","plan_desc":"t_plan_desc","favorites":"t_favorites","assistant_title":"t_assistant_title","assistant_desc":"t_assistant_desc","chat_note":"t_chat_note","evaluation":"t_evaluation","eval_desc":"t_eval_desc","cost_chart":"t_cost_chart","distance_chart":"t_distance_chart","footer":"t_footer","nearby":"t_nearby","map_intro":"t_map_intro","price_note":"t_price_note","fav_note":"t_favorites_note","eyebrow":"t_eyebrow","hero":"t_hero","hero_desc":"t_hero_desc","hero_tag":"t_hero_tag"}[k];
+    if($(m))$(m).textContent=tr(k);
+  }
+  $("t_example").textContent=tr("example");$("t_key_hint").textContent=tr("key_hint");$("t_location_privacy").textContent=tr("privacy");
+  $("search").placeholder=tr("search");$("chatIn").placeholder=tr("prompt");$("chatSend").textContent=tr("send");$("chatClear").textContent=tr("clear");
+  $("t_budget").textContent=tr("budget");$("t_interests").textContent=tr("interests");$("t_count").textContent=tr("count");$("t_places").textContent=tr("places");
+  $("gen").textContent=tr("generate");$("noFav").textContent=tr("no_fav");
+  $("locBtn").textContent=tr("loc");$("resetBtn").textContent=tr("reset");$("findBtn").textContent=tr("find");
+  $("nav").innerHTML=NAVS.map(n=>`<button class="${n===nav?"on":""}" data-nav="${n}">${esc(tr(n))}</button>`).join("");
+  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>go(b.dataset.nav));
+  $("catSel").innerHTML=`<option value="all">${tr("all")}</option>`+Object.keys(CATS).map(c=>`<option value="${c}">${esc(cname(c))}</option>`).join("");
+  $("modeChips").innerHTML=["auto","manual"].map(m=>`<label class="${m===mode?"sel":""}"><input type="radio" name="mode" value="${m}">${esc(tr(m))}</label>`).join("");
+  document.querySelectorAll("[name=mode]").forEach(r=>r.onchange=()=>{mode=r.value;setStatic();renderPlannerBoxes();});
+  $("kind").innerHTML=[["cafe","cafes"],["restaurant","restaurants"],["fast_food","food"],["pharmacy","pharmacy"],["hotel","hotel"]].map(([v,k])=>`<option value="${v}">${esc(tr(k))}</option>`).join("");
+  $("nearPlace").innerHTML=`<option value="">${tr("center")}</option>`+DATA.map((p,i)=>`<option value="${i}">${esc(pname(p.name))}</option>`).join("");
+  renderPlannerBoxes();
+}
+function go(n){nav=n;for(const v of NAVS)$("v_"+v).classList.toggle("hidden",v!==n);
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===n));
+  if(n==="explore")renderCards(); if(n==="favorites")renderFavs(); if(n==="nearby")initNearMap(); if(n==="analytics")renderAnalytics(); if(n==="planner")renderPlan();}
+function matches(p,q){q=norm(q);if(!q)return true;
+  const terms=[p.name,...NAMES[p.name],p.category,...CATS[p.category].slice(0,3)];
+  if(/park/i.test(p.name))terms.push("park","парк","саябақ"); if(p.category==="Museum")terms.push("museum","музей","мұражай");
+  if(p.name==="Kok Tobe")terms.push("коктобе","кок тобе","көк төбе","koktobe"); if(p.name==="Shymbulak")terms.push("chimbulak","чимбулак","шым булак");
+  return q.split(" ").every(t=>terms.some(x=>norm(x).includes(t)));}
+function dirUrl(p){return "https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;}
+function cardHTML(p){const c=CATS[p.category];
+  return `<div class="card"><div class="ico" style="background:${c[4]}">${c[3]}</div><h3>${esc(pname(p.name))}</h3>
+  <div class="muted">${esc(cname(p.category))}${lang!=="en"?" · "+esc(p.name):""}</div>
+  <p><b>${p.cost===0?tr("free"):money(p.cost)}</b><br><span class="muted">${tr("estimate")}</span></p>
+  <div class="row"><button class="primary" data-add="${esc(p.name)}">${tr("choose")}</button><button data-fav="${esc(p.name)}">${favs.includes(p.name)?tr("unfav"):tr("fav")}</button></div>
+  <div class="row"><a class="btn" target="_blank" rel="noopener" href="${dirUrl(p)}">${tr("directions")}</a></div></div>`;}
+function bindCards(root){root.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const n=b.dataset.add;if(!picked.includes(n))picked.push(n);mode="manual";setStatic();go("planner");});
+  root.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const n=b.dataset.fav;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];localStorage.setItem("favs",JSON.stringify(favs));nav==="favorites"?renderFavs():renderCards();});}
+function renderCards(){const cat=$("catSel").value,q=$("search").value;
+  const items=DATA.filter(p=>(cat==="all"||p.category===cat)&&matches(p,q));
+  $("foundCount").textContent=tr("found")+": "+items.length;$("cards").innerHTML=items.map(cardHTML).join("");bindCards($("cards"));}
+function renderFavs(){const items=DATA.filter(p=>favs.includes(p.name));$("favCards").innerHTML=items.map(cardHTML).join("");$("noFav").classList.toggle("hidden",items.length>0);bindCards($("favCards"));}
+function chipBox(el,values,labelFn,selected,onChange){
+  el.innerHTML=values.map(v=>`<label class="${selected.includes(v)?"sel":""}"><input type="checkbox" value="${esc(v)}" ${selected.includes(v)?"checked":""}>${esc(labelFn(v))}</label>`).join("");
+  el.querySelectorAll("input").forEach(i=>i.onchange=()=>{const cur=[...el.querySelectorAll("input:checked")].map(x=>x.value);onChange(cur);chipBox(el,values,labelFn,cur,onChange);});}
+function renderPlannerBoxes(){$("autoBox").classList.toggle("hidden",mode!=="auto");$("manualBox").classList.toggle("hidden",mode!=="manual");
+  chipBox($("interestChips"),Object.keys(CATS),cname,interests,v=>interests=v);
+  chipBox($("placeChips"),DATA.map(p=>p.name),pname,picked,v=>picked=v);}
+
+/* ---- Маршрут нәтижесі + карта ---- */
+let routeMap=null;
+$("gen").onclick=()=>{
+  const budget=Math.max(0,parseInt($("budget").value)||0);
+  if(mode==="auto"){
+    if(!interests.length){lastPlan={status:"msg",text:tr("sel_interest")};}
+    else lastPlan=replanBudget(interests,budget,Math.min(4,Math.max(2,parseInt($("count").value)||3)));
+  }else{
+    if(picked.length<2||picked.length>20)lastPlan={status:"msg",text:tr("sel_places")};
+    else lastPlan=finishPlan(picked,budget);
+  }
+  renderPlan();
+};
+function renderPlan(){const out=$("planOut");const p=lastPlan;
+  if(!p){out.innerHTML=`<div class="info">${tr("empty_plan")}</div>`;return;}
+  if(p.status==="msg"){out.innerHTML=`<div class="warn">${esc(p.text)}</div>`;return;}
+  if(p.status!=="success"){out.innerHTML=`<div class="warn">${tr("no_plan")}</div>`;return;}
+  const pct=p.budget>0?Math.min(100,p.cost/p.budget*100):100;
+  const steps=p.route.map((n,i)=>i===p.route.length-1?`<div class="muted">↩️ <b>${tr("ret")}</b> — ${esc(pname(n))}</div>`:
+    `<div class="step"><b>${String(i+1).padStart(2,"0")} · ${esc(pname(n))}</b><div class="muted">${esc(cname(byName[n].category))} · ${byName[n].cost===0?tr("free"):money(byName[n].cost)}</div><a class="btn" target="_blank" rel="noopener" href="${dirUrl(byName[n])}">${tr("directions")}</a></div>`).join("");
+  out.innerHTML=`<h2>${tr("result")}</h2><div class="${p.within?"ok":"warn"}">${p.within?tr("within"):tr("over")}</div>
+  <div class="metrics"><div class="metric">${tr("budget")}<b>${money(p.budget)}</b></div><div class="metric">${tr("spent")}<b>${money(p.cost)}</b></div>
+  <div class="metric">${p.within?tr("left"):tr("shortage")}<b>${money(p.within?p.remaining:p.shortage)}</b></div><div class="metric">${tr("distance")}<b>${p.distance.toFixed(3)} km</b></div></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="cols" style="margin-top:12px"><div>${steps}</div><div><div id="routeMap"></div><p class="muted">${tr("map_note")}</p></div></div>
+  <p><button id="dl">${tr("save")}</button></p>`;
+  if(typeof L!=="undefined"){
+    routeMap=L.map("routeMap");L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(routeMap);
+    const pts=p.route.map(n=>[byName[n].lat,byName[n].lon]);L.polyline(pts,{color:"#146e50",weight:4}).addTo(routeMap);
+    p.route.slice(0,-1).forEach((n,i)=>L.marker(pts[i],{icon:L.divIcon({className:"",html:`<div class="pin">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(routeMap).bindPopup(esc(pname(n))));
+    routeMap.fitBounds(pts,{padding:[30,30]});
+  }
+  $("dl").onclick=()=>{const blob=new Blob([JSON.stringify({budget_kzt:p.budget,activity_cost_kzt:p.cost,remaining_kzt:p.remaining,distance_km:+p.distance.toFixed(3),optimized_route:p.route,within_budget:p.within},null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="almatrip_plan.json";a.click();};
+}
+
+/* ---- Карта және жақын орындар (Overpass) ---- */
+let nearMap=null,nearLayer=null,ring=null,myMarker=null,active=[43.238,76.945],searchId=0;
+function pinIcon(cls,sym){return L.divIcon({className:"",html:`<div class="pin ${cls}">${sym}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
+function initNearMap(){
+  if(typeof L==="undefined"){$("nearStatus").textContent="Leaflet / internet";return;}
+  if(nearMap){setTimeout(()=>nearMap.invalidateSize(),50);return;}
+  nearMap=L.map("nearMap").setView(active,12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"}).addTo(nearMap);
+  nearLayer=L.layerGroup().addTo(nearMap);
+  DATA.forEach(p=>{const m=L.marker([p.lat,p.lon],{icon:pinIcon("","●")}).addTo(nearMap);m.bindPopup(`<b>${esc(pname(p.name))}</b><br>${esc(cname(p.category))}<br><a target="_blank" rel="noopener" href="${dirUrl(p)}">${tr("directions")} ↗</a>`);m.on("click",()=>choose(p.lat,p.lon,false));});
+  nearMap.on("click",e=>choose(e.latlng.lat,e.latlng.lng,false));
+  $("nearStatus").textContent=active.join(", ");
+}
+function choose(lat,lon,zoom=true){active=[lat,lon];searchId++;nearLayer.clearLayers();$("nearList").innerHTML="";if(ring){ring.remove();ring=null;}
+  if(zoom)nearMap.setView(active,15);$("nearStatus").textContent=lat.toFixed(4)+", "+lon.toFixed(4);}
+$("nearPlace").onchange=e=>{if(e.target.value!==""&&nearMap){const p=DATA[+e.target.value];choose(p.lat,p.lon);}};
+$("locBtn").onclick=()=>{if(!navigator.geolocation||!nearMap){$("nearStatus").textContent=tr("denied");return;}
+  $("locBtn").disabled=true;
+  navigator.geolocation.getCurrentPosition(pos=>{$("locBtn").disabled=false;const{latitude:la,longitude:lo}=pos.coords;
+    if(myMarker)myMarker.remove();myMarker=L.marker([la,lo],{icon:pinIcon("me","●")}).addTo(nearMap);choose(la,lo);},
+    ()=>{$("locBtn").disabled=false;$("nearStatus").textContent=tr("denied");},{timeout:12000});};
+$("resetBtn").onclick=()=>{if(!nearMap)return;if(myMarker)myMarker.remove();myMarker=null;$("nearPlace").value="";choose(43.238,76.945,false);nearMap.setView([43.238,76.945],12);};
+$("findBtn").onclick=async()=>{if(!nearMap)return;
+  const id=++searchId,here=active.slice(),radius=+$("radius").value,kind=$("kind").value;
+  if(!["cafe","restaurant","fast_food","pharmacy","hotel"].includes(kind))return;
+  $("findBtn").disabled=true;$("nearStatus").textContent=tr("waiting");nearLayer.clearLayers();$("nearList").innerHTML="";
+  if(ring)ring.remove();ring=L.circle(here,{radius,color:"#176b54",weight:1,fillOpacity:.08}).addTo(nearMap);
+  const tag=kind==="hotel"?"tourism":"amenity";
+  const q=`[out:json][timeout:15];nwr["${tag}"="${kind}"]["name"](around:${radius},${here[0].toFixed(3)},${here[1].toFixed(3)});out center 150;`;
+  try{
+    const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q})});
+    if(!r.ok)throw 0;const d=await r.json();if(id!==searchId)return;
+    const seen=new Set();
+    const list=(d.elements||[]).map(e=>{const t=e.tags||{},c=e.center||e;return{name:t["name:"+lang]||t.name,lat:c.lat,lon:c.lon,addr:[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" "),hours:t.opening_hours||""};})
+      .filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)).map(p=>({p,d:haversine({lat:here[0],lon:here[1]},p)})).sort((a,b)=>a.d-b.d)
+      .filter(x=>{const k=x.p.name+x.p.lat.toFixed(4)+x.p.lon.toFixed(4);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,30);
+    list.forEach(({p,d})=>{L.marker([p.lat,p.lon],{icon:pinIcon("food","•")}).addTo(nearLayer).bindPopup(esc(p.name));
+      $("nearList").insertAdjacentHTML("beforeend",`<div class="card"><b>${esc(p.name)}</b><div class="muted">${esc([p.addr,p.hours,tr("straight")+": "+d.toFixed(2)+" km"].filter(Boolean).join(" · "))}</div><a class="btn" target="_blank" rel="noopener" href="${dirUrl(p)}">${tr("directions")}</a></div>`);});
+    $("nearStatus").textContent=list.length?tr("found")+": "+list.length:tr("none");nearMap.fitBounds(ring.getBounds(),{padding:[15,15]});
+  }catch(e){if(id===searchId)$("nearStatus").textContent=tr("err");}
+  finally{$("findBtn").disabled=false;}
+};
+
+/* ---- AI көмекші ---- */
+const TOOLS=[{type:"function",function:{name:"replan_budget",description:"Plan an Almaty route within an activity budget (KZT).",parameters:{type:"object",properties:{interests:{type:"array",items:{type:"string",enum:Object.keys(CATS)}},budget_kzt:{type:"integer",minimum:0},count:{type:"integer",minimum:2,maximum:4}},required:["interests","budget_kzt"]}}},
+ {type:"function",function:{name:"plan_route",description:"Shortest round trip through given Almaty attractions.",parameters:{type:"object",properties:{places:{type:"array",items:{type:"string",enum:DATA.map(p=>p.name)}}},required:["places"]}}}];
+function runTool(name,a){
+  if(name==="replan_budget"){const c=(a.interests||[]).filter(x=>CATS[x]);return replanBudget(c.length?c:Object.keys(CATS),Math.max(0,a.budget_kzt|0),Math.min(4,Math.max(2,a.count||3)));}
+  if(name==="plan_route"){const ps=(a.places||[]).filter(n=>byName[n]);if(ps.length<2)return {status:"error"};return finishPlan(ps,1e9);}
+  return {status:"error",error:"unknown tool"};}
+function planText(p){if(p.status!=="success")return tr("no_plan");
+  return "**"+tr("verified")+"**\n"+p.route.slice(0,-1).map((n,i)=>`${i+1}. ${pname(n)} — ${byName[n].cost===0?tr("free"):money(byName[n].cost)} (${cname(byName[n].category)})`).join("\n")+
+  `\n${tr("spent")}: ${money(p.cost)} · ${tr("left")}: ${money(p.remaining)}\n${tr("distance")}: ${p.distance.toFixed(3)} km\n${tr("price_note")}`;}
+function localAnswer(q){ // кілтсіз, детерминделген жоспарлаушы
+  const s=norm(q);const m=s.match(/(\d[\d ]{0,10})\s*(?:теңге|тенге|тг|kzt|₸)/)||s.match(/(?:budget|бюджет)\s*[:=]?\s*(\d[\d ]{0,10})/);
+  if(!m)return tr("chat_fail");const budget=parseInt(m[1].replace(/\s/g,""));
+  const cm=s.match(/(\d)\s*(?:жер|орын|мест|place|attraction)/);const count=cm?Math.min(4,Math.max(2,+cm[1])):3;
+  const al={Nature:["табиғат","природ","nature"],Museum:["музей","мұражай","museum"],History:["тарих","истор","history"],Culture:["мәдениет","культур","culture"],Shopping:["сауда","шопинг","shopping"],Entertainment:["ойын","развлеч","entertainment"]};
+  const w=Object.keys(al).filter(c=>al[c].some(x=>s.includes(x)));
+  return planText(replanBudget(w.length?w:Object.keys(CATS),budget,count));}
+async function aiAnswer(q,key){
+  const sys="You are the AlmaTrip assistant for Almaty. Answer in "+({kk:"Kazakh",ru:"Russian",en:"English"})[lang]+". Use tools for places, routes and costs. Categories: "+Object.keys(CATS).join(", ")+". If no interests given use all categories. Default 3 places. Never invent prices, hotel, food or transport costs.";
+  const msgs=[{role:"system",content:sys},...chatHist.slice(-6).map(m=>({role:m.role,content:m.text.slice(0,450)})),{role:"user",content:q.slice(0,1200)}];
+  for(let step=0;step<4;step++){
+    const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({model:"gpt-4o-mini",messages:msgs,tools:TOOLS})});
+    if(!r.ok)throw new Error(r.status);
+    const msg=(await r.json()).choices[0].message;msgs.push(msg);
+    if(!msg.tool_calls)return msg.content||"";
+    for(const tc of msg.tool_calls){let res;try{res=runTool(tc.function.name,JSON.parse(tc.function.arguments||"{}"));}catch(e){res={status:"error"};}
+      msgs.push({role:"tool",tool_call_id:tc.id,content:JSON.stringify(res)});}
+  }
+  return "Execution limit reached.";}
+function addMsg(role,text){chatHist.push({role,text});const d=document.createElement("div");d.className="msg "+(role==="user"?"user":"bot");d.textContent=text.replace(/\*\*/g,"");$("chatLog").append(d);}
+async function sendChat(){const q=$("chatIn").value.trim();if(!q)return;$("chatIn").value="";addMsg("user",q);
+  const key=$("apiKey").value.trim();let ans;
+  try{ans=key?await aiAnswer(q,key):localAnswer(q);}catch(e){ans=localAnswer(q);}
+  addMsg("assistant",ans);}
+$("chatSend").onclick=sendChat;$("chatIn").onkeydown=e=>{if(e.key==="Enter")sendChat();};
+$("chatClear").onclick=()=>{chatHist=[];$("chatLog").innerHTML="";};
+
+/* ---- Талдау (графиктер canvas-пен) ---- */
+function drawChart(id,labels,vals,type){const c=$(id),x=c.getContext("2d");c.width=c.clientWidth*2||900;c.height=300;const W=c.width,H=c.height,pad=50;
+  x.clearRect(0,0,W,H);const mx=Math.max(...vals,1);x.strokeStyle="#cfdcd5";x.fillStyle="#526b61";x.font="20px system-ui";
+  x.beginPath();x.moveTo(pad,10);x.lineTo(pad,H-pad);x.lineTo(W-10,H-pad);x.stroke();
+  const n=vals.length,step=(W-pad-20)/n;x.fillStyle="#176b54";x.strokeStyle="#176b54";x.lineWidth=3;
+  if(type==="line")x.beginPath();
+  vals.forEach((v,i)=>{const px=pad+step*i+step/2,py=H-pad-(v/mx)*(H-pad-30);
+    if(type==="bar")x.fillRect(px-step*0.3,py,step*0.6,H-pad-py);else{i?x.lineTo(px,py):x.moveTo(px,py);}
+    x.fillStyle="#18352f";x.fillText(labels[i],px-20,H-pad+24);x.fillText(String(Math.round(v*10)/10),px-15,py-6);x.fillStyle="#176b54";});
+  if(type==="line")x.stroke();}
+function renderAnalytics(){
+  const rows=[0,2000,5000,10000,15000].map(b=>{const p=replanBudget(["Nature"],b,3);return p.status==="success"?{b,c:p.cost,d:p.distance}:null;}).filter(Boolean);
+  $("anMetrics").innerHTML=`<div class="metric">${tr("attractions")}<b>${DATA.length}</b></div><div class="metric">${tr("tools")}<b>${TOOLS.length}</b></div>`;
+  $("anTable").innerHTML=`<tr><th>${tr("budget")}</th><th>${tr("spent")}</th><th>${tr("distance")} (km)</th></tr>`+rows.map(r=>`<tr><td>${r.b}</td><td>${r.c}</td><td>${r.d.toFixed(3)}</td></tr>`).join("");
+  drawChart("chart1",rows.map(r=>r.b),rows.map(r=>r.c),"bar");drawChart("chart2",rows.map(r=>r.b),rows.map(r=>r.d),"line");}
+
+/* ---- Іске қосу ---- */
+$("lang").value=lang;
+$("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("lang",lang);setStatic();go(nav);};
+$("search").oninput=()=>{if(nav!=="explore")go("explore");renderCards();};
+$("catSel").onchange=renderCards;
+setStatic();go("explore");
+</script>
+</body>
+</html>
